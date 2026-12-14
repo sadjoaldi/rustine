@@ -19,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/sadjoaldi/rustine/issues"
   },
-  "homepage": "https://github.com/sadjoaldi/rustine#readme"
+  "homepage": "https://github.com/sadjoaldi/rustine#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
 }
