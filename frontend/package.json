@@ -1,5 +1,5 @@
 {
-  "name": "rustine",
+  "name": "frontend",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
     "pinia": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.47",

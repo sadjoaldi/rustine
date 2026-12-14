@@ -1,0 +1,23 @@
+{
+  "name": "rustine",
+  "version": "1.0.0",
+  "description": "Partiel CDA — Projet « Rustine »",
+  "type": "module",
+  "workspaces": [
+    "backend/*",
+    "frontend/*"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sadjoaldi/rustine.git"
+  },
+  "author": "sadjoaldi",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sadjoaldi/rustine/issues"
+  },
+  "homepage": "https://github.com/sadjoaldi/rustine#readme"
+}
