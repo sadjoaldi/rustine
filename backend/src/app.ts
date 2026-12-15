@@ -1,4 +1,6 @@
 import cors from "@fastify/cors";
+import jwt from "@fastify/jwt";
+import "dotenv/config";
 import fastify from "fastify";
 import {
   serializerCompiler,
@@ -9,8 +11,9 @@ import { JsonUserRepository } from "./repositories/json/JsonUserRepository.js";
 import { UserRouter } from "./routes/user.router.js";
 import { UserService } from "./services/user.service.js";
 
-const app = fastify({ logger: true });
+console.log(process.env.JWT_SECRET);
 
+const app = fastify({ logger: true });
 const userRepository = new JsonUserRepository();
 const userService = new UserService(userRepository);
 const userController = new UserController(userService);
@@ -19,7 +22,8 @@ const userRouter = new UserRouter(userController);
 app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
 
-app.register(cors, { origin: true });
+await app.register(cors, { origin: true });
+await app.register(jwt, { secret: process.env.JWT_SECRET! });
 
 userRouter.register(app);
 

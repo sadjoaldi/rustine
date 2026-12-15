@@ -1,9 +1,17 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { ZodError } from "zod";
-import { ConflictError, ValidationError } from "../errors/domaine.error.js";
-import { userInputSchema, type UserInput } from "../schemas/user.schema.js";
+import {
+  AuthenticationError,
+  ConflictError,
+  ValidationError,
+} from "../errors/domaine.error.js";
+import {
+  loginInputSchema,
+  userInputSchema,
+  type LoginInput,
+  type UserInput,
+} from "../schemas/user.schema.js";
 import type { UserService } from "../services/user.service.js";
-
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
@@ -31,5 +39,34 @@ export class UserController {
         return reply.status(500).send({ message: "Internal server error" });
       }
     }
+  }
+
+  async login(
+    request: FastifyRequest<{ Body: LoginInput }>,
+    reply: FastifyReply,
+  ) {
+    try {
+      const input = loginInputSchema.parse(request.body);
+      const user = await this.userService.login(input);
+      const token = await reply.jwtSign({ id: user.id, role: user.role });
+      const { password, ...userWithoutPassword } = user;
+
+      return reply.status(200).send({ user: userWithoutPassword, token });
+    } catch (error) {
+      if (error instanceof AuthenticationError) {
+        return reply.status(401).send({ message: error.message });
+      } else if (error instanceof ZodError) {
+        return reply.status(400).send({
+          message: error.issues.map((issue) => issue.message).join(", "),
+        });
+      } else {
+        request.log.error(error);
+        return reply.status(500).send({ message: "Internal server error" });
+      }
+    }
+  }
+
+  async logout(request: FastifyRequest, reply: FastifyReply) {
+    return reply.status(200).send({ message: "Logged out successfully" });
   }
 }

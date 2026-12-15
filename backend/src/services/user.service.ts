@@ -1,7 +1,11 @@
 import bcrypt from "bcryptjs";
-import { ConflictError } from "../errors/domaine.error.js";
+import { AuthenticationError, ConflictError } from "../errors/domaine.error.js";
 import type { UserRepository } from "../repositories/UserRepository.js";
-import type { UserInput, UserRecord } from "../schemas/user.schema.js";
+import type {
+  LoginInput,
+  UserInput,
+  UserRecord,
+} from "../schemas/user.schema.js";
 
 export class UserService {
   constructor(private readonly userRepository: UserRepository) {}
@@ -33,6 +37,24 @@ export class UserService {
       password: hashedPassword,
     });
     return newUser;
+  }
+
+  async login(input: LoginInput): Promise<UserRecord> {
+    const user = await this.userRepository.findByEmail(input.email);
+    if (!user) {
+      throw new AuthenticationError("Identifiants invalides");
+    }
+
+    if (!user.active) {
+      throw new AuthenticationError("Utilisateur inactif");
+    }
+
+    const isPasswordValid = await bcrypt.compare(input.password, user.password);
+    if (!isPasswordValid) {
+      throw new AuthenticationError("Identifiants invalides");
+    }
+
+    return user;
   }
 
   async updateUser(id: string, changes: Partial<Omit<UserRecord, "id">>) {
