@@ -1,17 +1,9 @@
-import Fastify from "fastify";
-
-const fastify = Fastify({
-  logger: true,
-});
-
-fastify.get("/", async (request, reply) => {
-  reply.send({ hello: "world" });
-});
+import app from "./app.js";
 
 // Run the server!
-fastify.listen({ port: 3000, host: "0.0.0.0" }, function (err, address) {
+app.listen({ port: 3000, host: "0.0.0.0" }, function (err, address) {
   if (err) {
-    fastify.log.error(err);
+    app.log.error(err);
     process.exit(1);
   }
   // Server is now listening on ${address}

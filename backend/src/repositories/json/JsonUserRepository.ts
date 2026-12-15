@@ -11,6 +11,11 @@ export class JsonUserRepository implements UserRepository {
   private async readAll(): Promise<UserRecord[]> {
     try {
       const data = await readFile(this.filepath, "utf-8");
+
+      if (data.trim().length === 0) {
+        return [];
+      }
+
       return JSON.parse(data) as UserRecord[];
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") {

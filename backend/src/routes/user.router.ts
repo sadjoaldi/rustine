@@ -6,7 +6,7 @@ export class UserRouter {
 
   register(app: FastifyInstance): void {
     app.post("/users/register", (request, reply) => {
-      this.userController.register(request as any, reply);
+      return this.userController.register(request as any, reply);
     });
   }
 }
