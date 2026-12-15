@@ -1,0 +1,20 @@
+[
+  {
+    "id": "a7da4653-8660-4776-9a83-40f00e2bdffc",
+    "email": "test@rustine.fr",
+    "name": "Test",
+    "phone": "0600000000",
+    "role": "client",
+    "active": true,
+    "password": "$2b$10$MMK4eS.jdBPTiJ7VTILOP.uWKXq2p3ovjqSMkzNnkAGXzmP2OW2QK"
+  },
+  {
+    "id": "01cf73b5-d510-46f6-a289-57cd718605de",
+    "email": "test1@rustine.fr",
+    "name": "Test",
+    "phone": "0600000000",
+    "role": "client",
+    "active": true,
+    "password": "$2b$10$0xlmzzaANknQCJE7O/LC6.E71oz/DSCQuf.S82dp9gBtN7sCgv3j2"
+  }
+]
