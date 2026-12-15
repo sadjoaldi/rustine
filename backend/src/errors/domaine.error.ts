@@ -13,3 +13,6 @@ export class ValidationError extends DomainError {}
 
 // lorsqu'il y a conflict
 export class ConflictError extends DomainError {}
+
+// lorsqu'il y a un probleme d'authentification
+export class AuthenticationError extends DomainError {}
