@@ -16,5 +16,14 @@
     "role": "client",
     "active": true,
     "password": "$2b$10$0xlmzzaANknQCJE7O/LC6.E71oz/DSCQuf.S82dp9gBtN7sCgv3j2"
+  },
+  {
+    "id": "372b6932-e0dc-4974-9a79-1220094ab680",
+    "email": "test@test.com",
+    "name": "Sekou",
+    "phone": "0102030405",
+    "role": "client",
+    "active": true,
+    "password": "$2b$10$YGeT4o2xrLIrPDfcVkGPueIeGyjqL7n.WSwcbpbbZtlF8pm2iJdmu"
   }
 ]
