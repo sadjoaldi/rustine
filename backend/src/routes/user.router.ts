@@ -16,5 +16,11 @@ export class UserRouter {
     app.post("/users/logout", (request, reply) => {
       return this.userController.logout(request as any, reply);
     });
+
+    // app.get(
+    //   "/users",
+    //   { preHandler: [authenticate, requireRole("responsable")] },
+    //   (request, reply) => this.userController.getAll(request as any, reply),
+    // );
   }
 }
