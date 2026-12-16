@@ -1,0 +1,10 @@
+[
+  {
+    "id": "6db36c75-f0e5-42b1-91a6-89e4c5987033",
+    "name": "Révision complète",
+    "description": "Freins, pneus, chaîne",
+    "durationMinutes": 60,
+    "price": 35,
+    "active": true
+  }
+]
