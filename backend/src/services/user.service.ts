@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import { User } from "../entities/User.js";
 import { AuthenticationError, ConflictError } from "../errors/domaine.error.js";
 import type { UserRepository } from "../repositories/UserRepository.js";
 import type {
@@ -64,7 +65,17 @@ export class UserService {
       throw new AuthenticationError("Utilisateur inactif");
     }
 
-    const isPasswordValid = await bcrypt.compare(input.password, user.password);
+    const userEntity = new User(
+      user.id,
+      user.email,
+      user.name,
+      user.phone,
+      user.password,
+      user.role,
+      user.active,
+    );
+    const isPasswordValid = await userEntity.checkPassword(input.password);
+
     if (!isPasswordValid) {
       throw new AuthenticationError("Identifiants invalides");
     }

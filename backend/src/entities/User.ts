@@ -29,15 +29,4 @@ export class User {
   async checkPassword(plain: string): Promise<boolean> {
     return await bcrypt.compare(plain, this.passwordHash);
   }
-
-  toPublic() {
-    return {
-      id: this.id,
-      email: this.email,
-      name: this.name,
-      phone: this.phone,
-      role: this.role,
-      active: this.active,
-    };
-  }
 }

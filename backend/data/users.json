@@ -34,5 +34,14 @@
     "password": "$2b$10$cDM6aOQl5PPKr.O8knDJvObpnV8/yJoDbovVuMrtNfXJO9325BKMG",
     "role": "mecanicien",
     "active": true
+  },
+  {
+    "id": "53146b42-9dac-4263-ac99-533477af8b32",
+    "email": "client@rustine.fr",
+    "name": "client",
+    "phone": "66554433",
+    "role": "client",
+    "active": true,
+    "password": "$2b$10$oM90K9Y2jeZIG7e5Uon81.a5GDPKO2Aejmy5.ad6RIDH679KPfimy"
   }
 ]
