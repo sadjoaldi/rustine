@@ -12,6 +12,7 @@ import {
   type UserInput,
 } from "../schemas/user.schema.js";
 import type { UserService } from "../services/user.service.js";
+
 export class UserController {
   constructor(private readonly userService: UserService) {}
 

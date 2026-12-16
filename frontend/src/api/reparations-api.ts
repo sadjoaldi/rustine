@@ -37,18 +37,6 @@ export type Reparation = {
   statusHistory: { status: ReparationStatus; at: string; byUserId: string }[];
 };
 
-export function getMine() {
-  return api.get<Reparation[]>("/reparations/me");
-}
-
-export function accept(id: string) {
-  return api.post<Reparation>(`/reparations/${id}/accepter`, {});
-}
-
-export function refuse(id: string) {
-  return api.post<Reparation>(`/reparations/${id}/refuser`, {});
-}
-
 export const STATUS_LABELS: Record<ReparationStatus, string> = {
   depose: "Déposé",
   diagnostic: "Diagnostic en cours",
@@ -59,3 +47,53 @@ export const STATUS_LABELS: Record<ReparationStatus, string> = {
   prete: "Prête",
   restituee: "Restituée",
 };
+
+export function getMine() {
+  return api.get<Reparation[]>("/reparations/me");
+}
+
+export function getAll() {
+  return api.get<Reparation[]>("/reparations");
+}
+
+export function accept(id: string) {
+  return api.post<Reparation>(`/reparations/${id}/accepter`, {});
+}
+
+export function refuse(id: string) {
+  return api.post<Reparation>(`/reparations/${id}/refuser`, {});
+}
+
+export function depot(rendezVousId: string, bikeStateAtArrival: string) {
+  return api.post<Reparation>("/reparations", {
+    rendezVousId,
+    bikeStateAtArrival,
+  });
+}
+
+export function setDiagnostic(id: string, diagnostic: string) {
+  return api.put<Reparation>(`/reparations/${id}/diagnostic`, { diagnostic });
+}
+
+export function sendDevis(
+  id: string,
+  laborPrice: number,
+  lines: { pieceId: string; quantity: number }[],
+) {
+  return api.post<Reparation>(`/reparations/${id}/devis`, {
+    laborPrice,
+    lines,
+  });
+}
+
+export function startRepair(id: string) {
+  return api.put<Reparation>(`/reparations/${id}/demarrer`, {});
+}
+
+export function markReady(id: string) {
+  return api.put<Reparation>(`/reparations/${id}/prete`, {});
+}
+
+export function restituer(id: string) {
+  return api.put<Reparation>(`/reparations/${id}/restituer`, {});
+}

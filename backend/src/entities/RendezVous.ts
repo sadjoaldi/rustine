@@ -21,18 +21,4 @@ export class RendezVous {
       throw new ValidationError("Heure invalide");
     }
   }
-
-  get startDateTime(): Date {
-    return new Date(`${this.date}T${this.startTime}:00`);
-  }
-
-  get endDateTime(): Date {
-    return new Date(
-      this.startDateTime.getTime() + this.durationMinutes * 60000,
-    );
-  }
-
-  overlaps(start: Date, end: Date): boolean {
-    return this.startDateTime < end && this.endDateTime > start;
-  }
 }

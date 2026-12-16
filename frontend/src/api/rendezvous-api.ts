@@ -32,3 +32,9 @@ export function book(payload: BookingPayload) {
 export function getMine() {
   return api.get<RendezVous[]>("/rendezvous/me");
 }
+
+export function getDay(date: string) {
+  return api.get<RendezVous[]>(
+    `/rendezvous/day?date=${encodeURIComponent(date)}`,
+  );
+}

@@ -42,5 +42,8 @@ export class ReparationRouter {
     app.get("/reparations/:id", any, (r, rep) =>
       this.reparationController.getById(r as any, rep),
     );
+    app.get("/reparations", mecanicien, (r, rep) =>
+      this.reparationController.getAll(r, rep),
+    );
   }
 }

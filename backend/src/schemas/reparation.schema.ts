@@ -21,6 +21,7 @@ export const depotInputSchema = z.object({
   rendezVousId: z.string().uuid(),
   bikeStateAtArrival: z.string().trim().min(1, "Décris l'état du vélo"),
 });
+
 export type DepotInput = z.infer<typeof depotInputSchema>;
 
 export const diagnosticInputSchema = z.object({

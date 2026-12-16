@@ -27,6 +27,6 @@ export class Piece {
   }
 
   get available(): number {
-    return this.quantity; // pas de réservation au MVP (US14 hors MVP)
+    return this.quantity;
   }
 }

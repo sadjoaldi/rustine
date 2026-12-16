@@ -1,3 +1,4 @@
+import MecanicienView from "@/views/MecanicienView.vue";
 import { createRouter, createWebHistory } from "vue-router";
 import BookingView from "../views/BookingView.vue";
 import CatalogueView from "../views/CatalogueView.vue";
@@ -26,6 +27,8 @@ const router = createRouter({
       name: "mes-reparations",
       component: MyRepairsView,
     },
+
+    { path: "/mecanicien", name: "mecanicien", component: MecanicienView },
   ],
 });
 

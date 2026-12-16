@@ -181,4 +181,9 @@ export class ReparationController {
       return handleError(error, request, reply);
     }
   }
+
+  async getAll(request: FastifyRequest, reply: FastifyReply) {
+    const items = await this.reparationService.listAll();
+    return reply.status(200).send(items);
+  }
 }

@@ -208,4 +208,8 @@ export class ReparationService {
     if (!rep) throw new NotFoundError("Réparation introuvable");
     return rep;
   }
+
+  async listAll(): Promise<ReparationRecord[]> {
+    return this.reparationRepository.findAll();
+  }
 }
