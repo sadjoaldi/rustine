@@ -16,3 +16,6 @@ export class ConflictError extends DomainError {}
 
 // lorsqu'il y a un probleme d'authentification
 export class AuthenticationError extends DomainError {}
+
+// lorsque le stock est insuffisant pour une commande
+export class InsufficientStockError extends DomainError {}
