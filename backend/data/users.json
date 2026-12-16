@@ -1,29 +1,38 @@
 [
   {
-    "id": "136a036e-b57e-4ce7-80ce-fadc2ab19cf8",
-    "email": "test@rustine.com",
-    "name": "rustine",
-    "phone": "12345678",
+    "id": "c64163e1-085a-4559-b26e-bf6f74f683bd",
+    "email": "responsable@rustine.fr",
+    "name": "Amina Sily",
+    "phone": "0600000001",
+    "password": "$2b$10$cDM6aOQl5PPKr.O8knDJvObpnV8/yJoDbovVuMrtNfXJO9325BKMG",
     "role": "responsable",
-    "active": true,
-    "password": "$2b$10$wcQ2E3fywZJZAXzbvwd7C.ttnSeGmkHBLWLI6irFQiyWnh2.jNwmi"
+    "active": true
   },
   {
-    "id": "a2eb4a6e-7bd9-4036-816a-2833b327835c",
-    "email": "sam@rustine.com",
-    "name": "sam",
-    "phone": "1122334455",
-    "role": "client",
-    "active": true,
-    "password": "$2b$10$c57O5NhjkDOKK3CKfxNAZOxSlmxHRSEg5RxF6MtswbkbXocA4buWS"
-  },
-  {
-    "id": "dee2f8fe-205e-417e-996d-f7566c1790b3",
-    "email": "pam@rustine.com",
-    "name": "Pam",
-    "phone": "9988776655",
+    "id": "ae43537b-68e7-4389-a41a-44cb0a0deae6",
+    "email": "mecano1@rustine.fr",
+    "name": "Karim Haddad",
+    "phone": "0600000002",
+    "password": "$2b$10$cDM6aOQl5PPKr.O8knDJvObpnV8/yJoDbovVuMrtNfXJO9325BKMG",
     "role": "mecanicien",
-    "active": true,
-    "password": "$2b$10$JIZ7soE/gMQFPIODywNfjebAnZmhsm3Ra/uINJBcpbrOnHzTpA4Jy"
+    "active": true
+  },
+  {
+    "id": "482dcb01-578b-48d0-b49d-459ccec8bab4",
+    "email": "mecano2@rustine.fr",
+    "name": "Lucie Bernard",
+    "phone": "0600000002",
+    "password": "$2b$10$cDM6aOQl5PPKr.O8knDJvObpnV8/yJoDbovVuMrtNfXJO9325BKMG",
+    "role": "mecanicien",
+    "active": true
+  },
+  {
+    "id": "65550076-a64d-41fa-b110-2ddf6fa09cfe",
+    "email": "mecano3@rustine.fr",
+    "name": "Yanis Picard",
+    "phone": "0600000002",
+    "password": "$2b$10$cDM6aOQl5PPKr.O8knDJvObpnV8/yJoDbovVuMrtNfXJO9325BKMG",
+    "role": "mecanicien",
+    "active": true
   }
 ]

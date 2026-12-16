@@ -1,10 +1,42 @@
 [
   {
-    "id": "6db36c75-f0e5-42b1-91a6-89e4c5987033",
+    "id": "412f67c9-3b64-4a21-9959-37edbdcbd181",
     "name": "Révision complète",
-    "description": "Freins, pneus, chaîne",
+    "description": "Freins, pneus, chaîne, dérailleur",
     "durationMinutes": 60,
     "price": 35,
+    "active": true
+  },
+  {
+    "id": "669cb995-c16b-4479-91d3-06c8d02d54ca",
+    "name": "Réparation crevaison",
+    "description": "Démontage, rustine ou chambre neuve",
+    "durationMinutes": 30,
+    "price": 10,
+    "active": true
+  },
+  {
+    "id": "8c5a1899-ae38-4a73-a268-97fb7099953f",
+    "name": "Réglage des freins",
+    "description": "Centrage et réglage du freinage",
+    "durationMinutes": 30,
+    "price": 12,
+    "active": true
+  },
+  {
+    "id": "6903f517-6402-4184-988e-7df306600cdc",
+    "name": "Changement de chaîne",
+    "description": "Dépose et pose d'une chaîne neuve",
+    "durationMinutes": 30,
+    "price": 15,
+    "active": true
+  },
+  {
+    "id": "55dc37c7-1884-479d-afb2-906e72fb8cbf",
+    "name": "Montage complet",
+    "description": "Assemblage d'un vélo neuf",
+    "durationMinutes": 90,
+    "price": 45,
     "active": true
   }
 ]
