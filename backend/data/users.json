@@ -16,5 +16,14 @@
     "role": "client",
     "active": true,
     "password": "$2b$10$c57O5NhjkDOKK3CKfxNAZOxSlmxHRSEg5RxF6MtswbkbXocA4buWS"
+  },
+  {
+    "id": "dee2f8fe-205e-417e-996d-f7566c1790b3",
+    "email": "pam@rustine.com",
+    "name": "Pam",
+    "phone": "9988776655",
+    "role": "mecanicien",
+    "active": true,
+    "password": "$2b$10$JIZ7soE/gMQFPIODywNfjebAnZmhsm3Ra/uINJBcpbrOnHzTpA4Jy"
   }
 ]
