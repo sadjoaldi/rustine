@@ -24,6 +24,7 @@ import { RendezVousRouter } from "./routes/rendezvous.router.js";
 import { ReparationRouter } from "./routes/reparation.router.js";
 import { SettingsRouter } from "./routes/settings.router.js";
 import { UserRouter } from "./routes/user.router.js";
+import { NotificationService } from "./services/notification.service.js";
 import { PieceService } from "./services/piece.service.js";
 import { PrestationService } from "./services/prestation.service.js";
 import { RendezVousService } from "./services/rendezvous.service.js";
@@ -62,12 +63,16 @@ const rendezVousRouter = new RendezVousRouter(rendezVousController);
 const settingsController = new SettingsController(settingsRepository);
 const settingsRouter = new SettingsRouter(settingsController);
 
+const notificationService = new NotificationService();
+
 const reparationRepository = new JsonReparationRepository();
 const reparationService = new ReparationService(
   reparationRepository,
   rendezVousRepository,
   pieceRepository,
   pieceService,
+  userRepository,
+  notificationService,
 );
 const reparationController = new ReparationController(reparationService);
 const reparationRouter = new ReparationRouter(reparationController);
