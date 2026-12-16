@@ -6,12 +6,14 @@ import { NotFoundError, ValidationError } from "../errors/domaine.error.js";
 import type { PieceRepository } from "../repositories/PieceRepository.js";
 import type { RendezVousRepository } from "../repositories/RendezVousRepository.js";
 import type { ReparationRepository } from "../repositories/ReparationRepository.js";
+import type { UserRepository } from "../repositories/UserRepository.js";
 import type {
   DepotInput,
   DevisInput,
   Quote,
   ReparationRecord,
 } from "../schemas/reparation.schema.js";
+import type { NotificationService } from "./notification.service.js";
 import type { PieceService } from "./piece.service.js";
 
 const QUOTE_VALIDITY_DAYS = 7;
@@ -22,6 +24,8 @@ export class ReparationService {
     private readonly rendezVousRepository: RendezVousRepository,
     private readonly pieceRepository: PieceRepository,
     private readonly pieceService: PieceService,
+    private readonly userRepository: UserRepository,
+    private readonly notificationService: NotificationService,
   ) {}
 
   private async addHistory(
@@ -118,6 +122,12 @@ export class ReparationService {
     };
 
     await this.reparationRepository.update(id, { quote });
+
+    const client = await this.userRepository.findById(rep.clientId);
+    if (client) {
+      await this.notificationService.notifyDevisReady(client.email, id);
+    }
+
     return this.addHistory({ ...rep, quote }, "devis_envoye", mecanicienId);
   }
 
@@ -140,9 +150,13 @@ export class ReparationService {
     if (rep.clientId !== clientId) throw new ValidationError("Accès refusé");
     assertTransition(rep.status, "devis_refuse");
     const afterRefuse = await this.addHistory(rep, "devis_refuse", clientId);
+
+    const client = await this.userRepository.findById(rep.clientId);
+    if (client) {
+      await this.notificationService.notifyBikeReady(client.email, id);
+    }
+
     return this.addHistory(afterRefuse, "restituee", clientId);
-    // note : le sujet dit "refusé -> vélo à récupérer" ; on avance directement
-    // à "restituee" pour rester simple au MVP (pas d'étape intermédiaire d'attente).
   }
 
   // US29 : passage à "En réparation"
@@ -167,6 +181,12 @@ export class ReparationService {
         await this.pieceService.consume(line.pieceId, line.quantity);
       }
     }
+
+    const client = await this.userRepository.findById(rep.clientId);
+    if (client) {
+      await this.notificationService.notifyBikeReady(client.email, id);
+    }
+
     return this.addHistory(rep, "prete", mecanicienId);
   }
 
