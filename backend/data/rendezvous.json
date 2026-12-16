@@ -1,0 +1,13 @@
+[
+  {
+    "id": "0ba960ad-7897-43be-8e0a-bb642ca889e1",
+    "clientId": "a2eb4a6e-7bd9-4036-816a-2833b327835c",
+    "prestationId": "6db36c75-f0e5-42b1-91a6-89e4c5987033",
+    "posteId": 1,
+    "date": "2026-12-18",
+    "startTime": "10:00",
+    "durationMinutes": 60,
+    "bikeDescription": "VTT, frein avant qui frotte",
+    "status": "a_venir"
+  }
+]
