@@ -7,5 +7,14 @@
     "role": "responsable",
     "active": true,
     "password": "$2b$10$wcQ2E3fywZJZAXzbvwd7C.ttnSeGmkHBLWLI6irFQiyWnh2.jNwmi"
+  },
+  {
+    "id": "a2eb4a6e-7bd9-4036-816a-2833b327835c",
+    "email": "sam@rustine.com",
+    "name": "sam",
+    "phone": "1122334455",
+    "role": "client",
+    "active": true,
+    "password": "$2b$10$c57O5NhjkDOKK3CKfxNAZOxSlmxHRSEg5RxF6MtswbkbXocA4buWS"
   }
 ]
