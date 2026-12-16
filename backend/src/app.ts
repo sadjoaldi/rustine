@@ -80,7 +80,10 @@ const reparationRouter = new ReparationRouter(reparationController);
 app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
 
-await app.register(cors, { origin: true });
+await app.register(cors, {
+  origin: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+});
 await app.register(jwt, { secret: process.env.JWT_SECRET! });
 
 reparationRouter.register(app);

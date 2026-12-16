@@ -25,8 +25,8 @@ function reserver(prestationId: string) {
 
 <template>
   <div class="max-w-2xl mx-auto p-6">
-    <h1 class="text-xl font-bold mb-4">Catalogue des prestations</h1>
-    <p v-if="loading">Chargement...</p>
+    <h1 class="text-xl font-bold mb-4 text-gray-900">Catalogue des prestations</h1>
+    <p v-if="loading" class="text-gray-900">Chargement...</p>
     <p v-if="error" class="text-red-600">{{ error }}</p>
     <div class="flex flex-col gap-3">
       <div
@@ -35,9 +35,9 @@ function reserver(prestationId: string) {
         class="border rounded p-4 flex justify-between items-center"
       >
         <div>
-          <h2 class="font-semibold">{{ p.name }}</h2>
+          <h2 class="font-semibold text-gray-900">{{ p.name }}</h2>
           <p class="text-sm text-gray-600">{{ p.description }}</p>
-          <p class="text-sm">{{ p.durationMinutes }} min · {{ p.price }} €</p>
+          <p class="text-sm text-gray-900">{{ p.durationMinutes }} min · {{ p.price }} €</p>
         </div>
         <button
           @click="reserver(p.id)"

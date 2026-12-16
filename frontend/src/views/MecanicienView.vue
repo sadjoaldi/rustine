@@ -124,14 +124,21 @@ async function onRestituer(rep: reparationsApi.Reparation) {
 
 <template>
   <div class="max-w-3xl mx-auto p-6">
-    <h1 class="text-xl font-bold mb-4">Espace mécanicien</h1>
+    <h1 class="text-xl font-bold mb-4 text-gray-900">Espace mécanicien</h1>
     <p v-if="error" class="text-red-600 mb-3">{{ error }}</p>
 
     <section class="mb-8">
-      <h2 class="font-semibold mb-2">Planning du jour</h2>
+      <h2 class="font-semibold mb-2 text-gray-900">Planning du jour</h2>
       <div class="flex items-center gap-2 mb-3">
-        <input v-model="planningDate" type="date" class="border p-2 rounded" />
-        <button @click="loadPlanning" class="bg-gray-200 rounded px-3 py-2">
+        <input
+          v-model="planningDate"
+          type="date"
+          class="border p-2 rounded text-gray-900"
+        />
+        <button
+          @click="loadPlanning"
+          class="bg-gray-200 text-gray-900 rounded px-3 py-2"
+        >
           Voir
         </button>
       </div>
@@ -143,14 +150,14 @@ async function onRestituer(rep: reparationsApi.Reparation) {
         :key="rdv.id"
         class="border rounded p-3 mb-2"
       >
-        <p class="font-medium">
+        <p class="font-medium text-gray-900">
           {{ rdv.startTime }} — {{ rdv.bikeDescription }}
         </p>
         <div class="flex gap-2 mt-2">
           <input
             v-model="getForm(rdv.id).bikeStateAtArrival"
             placeholder="État du vélo à l'arrivée"
-            class="border p-2 rounded flex-1"
+            class="border p-2 rounded flex-1 text-gray-900"
           />
           <button
             @click="onDepot(rdv.id)"
@@ -163,17 +170,17 @@ async function onRestituer(rep: reparationsApi.Reparation) {
     </section>
 
     <section>
-      <h2 class="font-semibold mb-2">Réparations en cours</h2>
+      <h2 class="font-semibold mb-2 text-gray-900">Réparations en cours</h2>
       <div
         v-for="rep in reparations"
         :key="rep.id"
         class="border rounded p-3 mb-3"
       >
-        <p class="font-medium mb-1">
+        <p class="font-medium mb-1 text-gray-900">
           Statut : {{ reparationsApi.STATUS_LABELS[rep.status] }}
         </p>
         <p class="text-sm text-gray-600 mb-2">{{ rep.bikeStateAtArrival }}</p>
-        <p v-if="rep.diagnostic" class="text-sm mb-2">
+        <p v-if="rep.diagnostic" class="text-sm mb-2 text-gray-900">
           Diagnostic : {{ rep.diagnostic }}
         </p>
 
@@ -181,7 +188,7 @@ async function onRestituer(rep: reparationsApi.Reparation) {
           <input
             v-model="getForm(rep.id).diagnostic"
             placeholder="Diagnostic"
-            class="border p-2 rounded flex-1"
+            class="border p-2 rounded flex-1 text-gray-900"
           />
           <button
             @click="onDiagnostic(rep)"
@@ -192,19 +199,22 @@ async function onRestituer(rep: reparationsApi.Reparation) {
         </div>
 
         <div v-if="rep.status === 'diagnostic'" class="border-t pt-2 mt-2">
-          <p class="text-sm font-medium mb-1">Devis</p>
+          <p class="text-sm font-medium mb-1 text-gray-900">Devis</p>
           <input
             v-model.number="getForm(rep.id).laborPrice"
             type="number"
             placeholder="Main d'œuvre (€)"
-            class="border p-2 rounded w-full mb-2"
+            class="border p-2 rounded w-full mb-2 text-gray-900"
           />
           <div
             v-for="(line, i) in getForm(rep.id).lines"
             :key="i"
             class="flex gap-2 mb-2"
           >
-            <select v-model="line.pieceId" class="border p-2 rounded flex-1">
+            <select
+              v-model="line.pieceId"
+              class="border p-2 rounded flex-1 text-gray-900"
+            >
               <option v-for="p in pieces" :key="p.id" :value="p.id">
                 {{ p.name }} ({{ p.price }} €)
               </option>
@@ -213,12 +223,12 @@ async function onRestituer(rep: reparationsApi.Reparation) {
               v-model.number="line.quantity"
               type="number"
               min="1"
-              class="border p-2 rounded w-20"
+              class="border p-2 rounded w-20 text-gray-900"
             />
           </div>
           <button
             @click="addLine(rep.id)"
-            class="bg-gray-200 rounded px-3 py-1 text-sm mb-2"
+            class="bg-gray-200 rounded px-3 py-1 text-sm mb-2 text-gray-900"
           >
             + Ajouter une pièce
           </button>

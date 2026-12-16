@@ -54,14 +54,18 @@ async function onConfirm() {
 
 <template>
   <div class="max-w-md mx-auto p-6">
-    <h1 class="text-xl font-bold mb-4">Réserver un rendez-vous</h1>
+    <h1 class="text-xl font-bold mb-4 text-gray-900">Réserver un rendez-vous</h1>
 
-    <label class="block mb-2 text-sm font-medium">Date souhaitée</label>
-    <input v-model="date" type="date" class="border p-2 rounded w-full mb-2" />
+    <label class="block mb-2 text-sm font-medium text-gray-900">Date souhaitée</label>
+    <input
+      v-model="date"
+      type="date"
+      class="border p-2 rounded w-full mb-2 text-gray-900"
+    />
     <button
       @click="onSearch"
       :disabled="!date || loading"
-      class="bg-gray-200 rounded px-3 py-2 w-full mb-4"
+      class="bg-gray-200 text-gray-900 rounded px-3 py-2 w-full mb-4"
     >
       Voir les créneaux
     </button>
@@ -77,7 +81,9 @@ async function onConfirm() {
         @click="selectedSlot = slot"
         :class="[
           'border rounded px-3 py-1',
-          selectedSlot === slot ? 'bg-blue-600 text-white' : 'bg-white',
+          selectedSlot === slot
+            ? 'bg-blue-600 text-white'
+            : 'bg-white text-gray-900',
         ]"
       >
         {{ slot }}
@@ -85,13 +91,13 @@ async function onConfirm() {
     </div>
 
     <div v-if="selectedSlot">
-      <label class="block mb-2 text-sm font-medium">
+      <label class="block mb-2 text-sm font-medium text-gray-900">
         Décris ton vélo et le problème
       </label>
       <textarea
         v-model="bikeDescription"
         rows="3"
-        class="border p-2 rounded w-full mb-3"
+        class="border p-2 rounded w-full mb-3 text-gray-900"
         placeholder="VTT, frein avant qui frotte..."
       ></textarea>
       <p v-if="error" class="text-red-600 text-sm mb-2">{{ error }}</p>

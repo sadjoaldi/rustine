@@ -28,21 +28,21 @@ async function onSubmit() {
 
 <template>
   <div class="max-w-sm mx-auto mt-10 p-6">
-    <h1 class="text-xl font-bold mb-4">Connexion</h1>
+    <h1 class="text-xl font-bold mb-4 text-gray-900">Connexion</h1>
     <form @submit.prevent="onSubmit" class="flex flex-col gap-3">
       <input
         v-model="email"
         type="email"
         placeholder="Email"
         required
-        class="border p-2 rounded"
+        class="border p-2 rounded text-gray-900"
       />
       <input
         v-model="password"
         type="password"
         placeholder="Mot de passe"
         required
-        class="border p-2 rounded"
+        class="border p-2 rounded text-gray-900"
       />
       <p v-if="error" class="text-red-600 text-sm">{{ error }}</p>
       <button

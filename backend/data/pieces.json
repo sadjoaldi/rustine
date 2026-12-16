@@ -4,7 +4,7 @@
     "reference": "CHB-001",
     "name": "Chambre à air 26 pouces",
     "price": 5,
-    "quantity": 10,
+    "quantity": 8,
     "alertThreshold": 3,
     "active": true
   }

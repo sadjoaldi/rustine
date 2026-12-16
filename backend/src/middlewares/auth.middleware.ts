@@ -7,7 +7,8 @@ export async function authenticate(
 ) {
   try {
     await request.jwtVerify();
-  } catch {
+  } catch (err) {
+    request.log.warn({ err }, "Échec de la vérification du JWT");
     return reply.status(401).send({ message: "Non authentifié" });
   }
 }

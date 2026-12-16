@@ -48,8 +48,8 @@ async function onRefuse(id: string) {
 
 <template>
   <div class="max-w-2xl mx-auto p-6">
-    <h1 class="text-xl font-bold mb-4">Suivi de mes réparations</h1>
-    <p v-if="loading">Chargement...</p>
+    <h1 class="text-xl font-bold mb-4 text-gray-900">Suivi de mes réparations</h1>
+    <p v-if="loading" class="text-gray-900">Chargement...</p>
     <p v-if="!loading && reparations.length === 0" class="text-gray-600">
       Aucune réparation en cours.
     </p>
@@ -59,18 +59,18 @@ async function onRefuse(id: string) {
 
     <div class="flex flex-col gap-4">
       <div v-for="rep in reparations" :key="rep.id" class="border rounded p-4">
-        <p class="font-semibold mb-1">
+        <p class="font-semibold mb-1 text-gray-900">
           Statut : {{ STATUS_LABELS[rep.status] }}
         </p>
         <p class="text-sm text-gray-600 mb-2">
           Vélo : {{ rep.bikeStateAtArrival }}
         </p>
-        <p v-if="rep.diagnostic" class="text-sm mb-2">
+        <p v-if="rep.diagnostic" class="text-sm mb-2 text-gray-900">
           Diagnostic : {{ rep.diagnostic }}
         </p>
 
         <div v-if="rep.quote" class="border-t pt-2 mt-2">
-          <p class="font-medium">Devis : {{ rep.quote.total }} €</p>
+          <p class="font-medium text-gray-900">Devis : {{ rep.quote.total }} €</p>
           <ul class="text-sm text-gray-600 list-disc pl-5">
             <li>Main d'œuvre : {{ rep.quote.laborPrice }} €</li>
             <li v-for="line in rep.quote.lines" :key="line.pieceId">

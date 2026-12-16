@@ -1,0 +1,62 @@
+[
+  {
+    "id": "4998fbeb-207b-4825-a089-4032aaf98c63",
+    "rendezVousId": "b3b967d6-e261-48be-ab96-d12b39f614dd",
+    "clientId": "53146b42-9dac-4263-ac99-533477af8b32",
+    "mecanicienId": "ae43537b-68e7-4389-a41a-44cb0a0deae6",
+    "status": "restituee",
+    "bikeStateAtArrival": "neuf",
+    "diagnostic": "montage",
+    "quote": {
+      "laborPrice": 50,
+      "lines": [
+        {
+          "pieceId": "89476b92-948f-4d48-adb8-30e4f9be4cac",
+          "name": "Chambre à air 26 pouces",
+          "quantity": 2,
+          "unitPrice": 5
+        }
+      ],
+      "total": 60,
+      "sentAt": "2026-12-16T13:10:32.054Z",
+      "expiresAt": "2026-12-23T13:10:32.054Z"
+    },
+    "statusHistory": [
+      {
+        "status": "depose",
+        "at": "2026-12-16T13:09:43.694Z",
+        "byUserId": "ae43537b-68e7-4389-a41a-44cb0a0deae6"
+      },
+      {
+        "status": "diagnostic",
+        "at": "2026-12-16T13:10:04.699Z",
+        "byUserId": "ae43537b-68e7-4389-a41a-44cb0a0deae6"
+      },
+      {
+        "status": "devis_envoye",
+        "at": "2026-12-16T13:10:32.059Z",
+        "byUserId": "ae43537b-68e7-4389-a41a-44cb0a0deae6"
+      },
+      {
+        "status": "devis_accepte",
+        "at": "2026-12-16T13:10:47.858Z",
+        "byUserId": "53146b42-9dac-4263-ac99-533477af8b32"
+      },
+      {
+        "status": "en_reparation",
+        "at": "2026-12-16T13:11:10.586Z",
+        "byUserId": "ae43537b-68e7-4389-a41a-44cb0a0deae6"
+      },
+      {
+        "status": "prete",
+        "at": "2026-12-16T13:11:15.535Z",
+        "byUserId": "ae43537b-68e7-4389-a41a-44cb0a0deae6"
+      },
+      {
+        "status": "restituee",
+        "at": "2026-12-16T13:11:25.860Z",
+        "byUserId": "ae43537b-68e7-4389-a41a-44cb0a0deae6"
+      }
+    ]
+  }
+]
