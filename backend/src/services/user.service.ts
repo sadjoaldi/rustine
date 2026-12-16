@@ -39,6 +39,21 @@ export class UserService {
     return newUser;
   }
 
+  async registerMecanicien(input: UserInput): Promise<UserRecord> {
+    if (await this.userRepository.findByEmail(input.email)) {
+      throw new ConflictError("Email already exists");
+    }
+    const hashedPassword = await bcrypt.hash(input.password, 10);
+    return this.userRepository.create({
+      email: input.email,
+      name: input.name,
+      phone: input.phone,
+      role: "mecanicien",
+      active: true,
+      password: hashedPassword,
+    });
+  }
+
   async login(input: LoginInput): Promise<UserRecord> {
     const user = await this.userRepository.findByEmail(input.email);
     if (!user) {

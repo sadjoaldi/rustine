@@ -69,4 +69,45 @@ export class UserController {
   async logout(request: FastifyRequest, reply: FastifyReply) {
     return reply.status(200).send({ message: "Logged out successfully" });
   }
+
+  async getAll(request: FastifyRequest, reply: FastifyReply) {
+    const users = await this.userService.getAllUsers();
+    const safe = users.map(({ password, ...u }) => u);
+    return reply.status(200).send(safe);
+  }
+
+  async createMecanicien(
+    request: FastifyRequest<{ Body: UserInput }>,
+    reply: FastifyReply,
+  ) {
+    try {
+      const input = userInputSchema.parse(request.body);
+      const user = await this.userService.registerMecanicien(input);
+      const { password, ...safe } = user;
+      return reply.status(201).send(safe);
+    } catch (error) {
+      if (error instanceof ConflictError)
+        return reply.status(409).send({ message: error.message });
+      if (error instanceof ZodError)
+        return reply
+          .status(400)
+          .send({ message: error.issues.map((i) => i.message).join(", ") });
+      request.log.error(error);
+      return reply.status(500).send({ message: "Internal server error" });
+    }
+  }
+
+  async toggleActive(
+    request: FastifyRequest<{
+      Params: { id: string };
+      Body: { active: boolean };
+    }>,
+    reply: FastifyReply,
+  ) {
+    const updated = await this.userService.updateUser(request.params.id, {
+      active: request.body.active,
+    });
+    const { password, ...safe } = updated;
+    return reply.status(200).send(safe);
+  }
 }
